@@ -1,0 +1,49 @@
+
+/* light gray background (spec) */
+[data-bs-theme="light"] {
+  --bs-tertiary-bg: #F4F6F9;
+}
+
+/* rounded cards with soft shadow */
+.card {
+  border-radius: 14px;
+}
+
+.row .card {
+  transition: transform 0.2s;
+}
+
+.row .card:hover {
+  transform: translateY(-4px);
+}
+
+/* sidebar links */
+aside .nav-link {
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+aside .nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+aside .nav-pills .nav-link.active {
+  background: #DC3545;
+}
+
+/* table headers */
+.table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+
+/* primary buttons in emergency red */
+.btn-primary {
+  --bs-btn-bg: #DC3545;
+  --bs-btn-border-color: #DC3545;
+  --bs-btn-hover-bg: #bb2d3b;
+  --bs-btn-hover-border-color: #bb2d3b;
+  --bs-btn-active-bg: #bb2d3b;
+  --bs-btn-active-border-color: #bb2d3b;
+}

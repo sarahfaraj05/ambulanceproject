@@ -1,0 +1,7 @@
+[
+  { "id": "AMB-01", "model": "Ford Transit", "driver": "Rami Haddad", "status": "Available" },
+  { "id": "AMB-02", "model": "Mercedes Sprinter", "driver": "Omar Saleh", "status": "On Mission" },
+  { "id": "AMB-03", "model": "Toyota HiAce", "driver": "Jad Mansour", "status": "Under Maintenance" },
+  { "id": "AMB-04", "model": "Ford Transit", "driver": "Ali Hamdan", "status": "Available" },
+  { "id": "AMB-05", "model": "Mercedes Sprinter", "driver": "Hadi Zein", "status": "On Mission" }
+]

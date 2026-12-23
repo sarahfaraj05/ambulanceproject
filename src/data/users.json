@@ -1,0 +1,8 @@
+[
+  { "id": "P001", "name": "Rami Haddad", "role": "Ambulance Driver", "status": "Available" },
+  { "id": "P002", "name": "Lara Khoury", "role": "Paramedic", "status": "Active" },
+  { "id": "P003", "name": "Omar Saleh", "role": "Ambulance Driver", "status": "On Mission" },
+  { "id": "P004", "name": "Maya Nassar", "role": "Emergency Coordinator", "status": "Off Duty" },
+  { "id": "P005", "name": "Karim Aoun", "role": "Administrator", "status": "Active" },
+  { "id": "P006", "name": "Nour Fares", "role": "Paramedic", "status": "Available" }
+]

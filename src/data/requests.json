@@ -1,0 +1,7 @@
+[
+  { "id": "REQ-001", "day": "Mon", "location": "Harbor Road", "type": "Road Accident", "priority": "Critical", "status": "Pending" },
+  { "id": "REQ-002", "day": "Mon", "location": "Old Market", "type": "Injury", "priority": "Medium", "status": "Completed" },
+  { "id": "REQ-003", "day": "Tue", "location": "Hill Street", "type": "Patient Transfer", "priority": "Low", "status": "Completed" },
+  { "id": "REQ-004", "day": "Thu", "location": "North District", "type": "Medical Emergency", "priority": "High", "status": "In Progress" },
+  { "id": "REQ-005", "day": "Fri", "location": "University Area", "type": "Respiratory Emergency", "priority": "Critical", "status": "Cancelled" }
+]
