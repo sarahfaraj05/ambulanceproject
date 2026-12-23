@@ -1,70 +1,56 @@
-# Getting Started with Create React App
+# RescueFlow – Ambulance Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Admin dashboard built with React, Bootstrap 5 and React Router.
+Educational front-end demo with fictional JSON data (no backend).
 
-## Available Scripts
+## Features
+Dashboard statistics and chart, search, filters, pagination, view/edit/delete
+modals, dark mode, demo login/logout, responsive layout.
 
-In the project directory, you can run:
+## Run
+    npm install
+    npm start
 
-### `npm start`
+## Components
+| Component | Purpose | Props (type) | State / hooks | Used in |
+|---|---|---|---|---|
+| App | Layout and routes | none | open, loggedIn, theme / useState, useEffect | index.js |
+| Sidebar | Navigation | open (bool), onClose, onLogout (functions) | none | App |
+| TopNavbar | Title, theme, logout | onToggle, onLogout, onThemeChange (functions), theme (string) | useLocation, useEffect | App |
+| Login | Demo login screen | onLogin (function) | none | App |
+| Dashboard | Statistics, chart, recent requests | none | none | route / |
+| Personnel | Personnel table | none | none | route /users |
+| Ambulances | Summary cards and fleet table | none | none | route /products |
+| EmergencyRequests | Requests table | none | none | route /orders |
+| StatCard | One statistic | label (string), value (number), color (string) | none | Dashboard, Ambulances |
+| EmergencyChart | Requests per weekday | requests (array) | none | Dashboard |
+| StatusBadge | Colored label | value (string) | none | DataTable, Dashboard |
+| DataTable | Reusable table | data, columns, filters (arrays) | rows, query, selected, page, viewing, editing, deleting | 3 pages |
+| SearchBar | Search input | value (string), onChange (function) | none | DataTable |
+| Pagination | Previous / Next | page, total (numbers), onChange (function) | none | DataTable |
+| DetailsModal | Record details | record (object or null), onClose (function) | none | DataTable |
+| EditModal | Edit form | record, options (objects), onSave, onClose (functions) | form | DataTable |
+| DeleteModal | Delete confirmation | record (object), onConfirm, onClose (functions) | none | DataTable |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Usage example
+    <StatCard label="Total Personnel" value={25} color="primary" />
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Important functions
+- saveRow: replaces the edited row using map.
+- deleteRow: removes a row using filter.
+- count (Dashboard, Ambulances): counts ambulances by status.
 
-### `npm test`
+## Concepts
+- Props come from the parent; state belongs to the component and re-renders it.
+- Children talk to parents by calling functions such as onClose.
+- React Router: Routes picks the page from the URL, NavLink navigates without reload.
+- Search: row values are joined, lowercased and checked with includes.
+- Filtering: a row must match every selected filter (every).
+- Pagination: total = ceil(rows / 8), then slice takes the current page.
+- Statistics are calculated with length and filter.
+- JSON files are loaded with import.
+- DataTable is reused by three pages, so code is not repeated.
+- Bootstrap grid (col-md-4) and d-lg-none make the layout responsive.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Limitations
+Edit and delete are temporary. Login is a demo, not real security.
